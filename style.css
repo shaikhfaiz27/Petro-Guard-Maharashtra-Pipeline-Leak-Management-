@@ -1,0 +1,577 @@
+/* ==========================================================================
+   Maharashtra Pipeline Monitoring Dashboard
+   Modern Enterprise Light Theme
+
+   Paired with: app.py / data_ml.py / map_builder.py / charts.py
+   Note: Model Insights page was removed — its dedicated CSS classes
+   (.model-info-card, .model-name, .model-type, .arch-row) were removed
+   below; .model-tag / .model-badge are kept (used by Risk Predictor).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+
+    /* Backgrounds */
+    --bg-primary: #f8fafc;
+    --bg-secondary: #eef4ff;
+
+    /* Cards */
+    --bg-card: rgba(255,255,255,0.95);
+    --bg-card-solid: #ffffff;
+
+    /* Borders */
+    --border-subtle: rgba(59,130,246,0.12);
+    --border-strong: rgba(59,130,246,0.35);
+
+    /* Accent Colors */
+    --accent-blue: #2563eb;
+    --accent-cyan: #06b6d4;
+    --accent-purple: #7c3aed;
+    --accent-green: #10b981;
+    --accent-orange: #f59e0b;
+    --accent-red: #ef4444;
+
+    /* Text */
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+
+    /* Radius */
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+
+    /* Shadows */
+    --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 30px rgba(37,99,235,0.15);
+}
+
+/* ==========================================================================
+   APP BACKGROUND
+   ========================================================================== */
+
+.stApp {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+
+    background:
+        radial-gradient(circle at top right,
+        #dbeafe 0%,
+        #eff6ff 35%,
+        #f8fafc 100%);
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+[data-testid="stHeader"] {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* ==========================================================================
+   SIDEBAR
+   ========================================================================== */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #eef4ff 100%
+    );
+    border-right: 1px solid rgba(59,130,246,0.12);
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--text-primary) !important;
+}
+
+.sidebar-header {
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(59,130,246,0.12);
+}
+
+.sidebar-header h2 {
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.sidebar-header span {
+    color: var(--accent-blue);
+    font-size: 13px;
+}
+
+/* Brand block actually used by app.py */
+.sidebar-brand {
+    text-align: center;
+    padding: 12px 8px 16px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(59,130,246,0.12);
+}
+
+.brand-icon {
+    font-size: 2.3rem;
+    line-height: 1;
+}
+
+.brand-title {
+    color: var(--text-primary);
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-top: 4px;
+}
+
+.brand-sub {
+    color: var(--accent-blue);
+    font-size: 0.78rem;
+    margin-top: 2px;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: rgba(59,130,246,0.15);
+    margin: 14px 0;
+    border: none;
+}
+
+.sidebar-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 4px;
+    font-size: 0.85rem;
+}
+
+.s-label {
+    color: var(--text-muted);
+}
+
+.s-value {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    border-radius: 10px;
+    margin-bottom: 6px;
+    padding: 10px;
+    transition: 0.3s;
+    background: rgba(255,255,255,0.6);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(37,99,235,0.1);
+}
+
+/* ==========================================================================
+   PAGE TITLE
+   ========================================================================== */
+
+.page-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   KPI CARDS
+   ========================================================================== */
+
+.kpi-card {
+
+    background: white;
+
+    border-radius: var(--radius-lg);
+
+    padding: 20px;
+
+    text-align: center;
+
+    box-shadow: var(--shadow-md);
+
+    transition: all .25s ease;
+
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.kpi-good {
+    border-top: 5px solid var(--accent-green);
+}
+
+.kpi-warning {
+    border-top: 5px solid var(--accent-orange);
+}
+
+.kpi-critical {
+    border-top: 5px solid var(--accent-red);
+}
+
+.kpi-neutral {
+    border-top: 5px solid var(--accent-blue);
+}
+
+.kpi-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.kpi-value {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.kpi-label {
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   RESULT CARD
+   ========================================================================== */
+
+.result-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.result-card h3 {
+    color: var(--text-primary);
+}
+
+.result-card p {
+    color: var(--text-secondary);
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.result-table td {
+    padding: 8px 4px;
+    border-bottom: 1px solid rgba(59,130,246,0.1);
+    color: var(--text-primary);
+}
+
+.result-table td:first-child {
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MODEL TAG
+   (Used by the Risk Predictor result badge — Model Insights page removed)
+   ========================================================================== */
+
+.model-tag,
+.model-badge {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-line {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   SEVERITY METER
+   ========================================================================== */
+
+.severity-meter {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.severity-label {
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.severity-conf {
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+/* ==========================================================================
+   ALERT CARDS
+   ========================================================================== */
+
+.alert-card {
+    background: #fffbeb;
+    border-left: 5px solid var(--accent-orange);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.alert-card.alert-critical {
+    background: #fef2f2;
+    border-left-color: var(--accent-red);
+}
+
+.alert-meta {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.stButton > button,
+.stFormSubmitButton > button {
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #06b6d4
+    );
+
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    padding: 12px 20px;
+
+    box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+
+    transition: all .3s ease;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 25px rgba(37,99,235,0.35);
+}
+
+/* ==========================================================================
+   FORM
+   ========================================================================== */
+
+[data-testid="stForm"] {
+
+    background: white;
+
+    border-radius: var(--radius-lg);
+
+    padding: 25px;
+
+    box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   METRIC WIDGET
+   ========================================================================== */
+
+[data-testid="stMetric"] {
+
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 15px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   TABLES
+   ========================================================================== */
+
+[data-testid="stDataFrame"] {
+
+    background: white;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   PLOTLY CHARTS
+   ========================================================================== */
+
+[data-testid="stPlotlyChart"] {
+
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 10px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   TABS
+   ========================================================================== */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 10px;
+}
+
+.stTabs [data-baseweb="tab"] {
+
+    background: white;
+
+    border-radius: 10px;
+
+    box-shadow: var(--shadow-sm);
+
+    font-weight: 600;
+}
+
+.stTabs [aria-selected="true"] {
+
+    background: var(--accent-blue) !important;
+
+    color: white !important;
+}
+
+/* ==========================================================================
+   INPUTS
+   ========================================================================== */
+
+.stSelectbox,
+.stNumberInput,
+.stTextInput {
+
+    border-radius: 12px;
+}
+
+/* ==========================================================================
+   SLIDERS (Pipeline Operating Parameters, etc.)
+   ========================================================================== */
+
+/* Slider label text (e.g. "Pipeline Age (Years)") */
+[data-testid="stSlider"] label,
+[data-testid="stSlider"] label p {
+    color: var(--text-primary) !important;
+    font-weight: 600;
+    opacity: 1 !important;
+}
+
+/* Current value shown above the slider thumb / min-max range text */
+[data-testid="stSlider"] [data-testid="stTickBarMin"],
+[data-testid="stSlider"] [data-testid="stTickBarMax"],
+[data-testid="stSlider"] [data-testid="stThumbValue"],
+[data-testid="stSliderTickBarMin"],
+[data-testid="stSliderTickBarMax"],
+[data-testid="stSliderThumbValue"] {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+/* Generic fallback: any text Streamlit renders inside the slider widget */
+[data-testid="stSlider"] div {
+    color: var(--text-primary);
+}
+
+/* Slider track + thumb colors (kept on-brand, not pure red) */
+[data-testid="stSlider"] [role="slider"] {
+    background-color: var(--accent-blue) !important;
+    border-color: var(--accent-blue) !important;
+}
+
+[data-baseweb="slider"] > div > div {
+    background: var(--accent-blue) !important;
+}
+
+/* ==========================================================================
+   OTHER NATIVE WIDGET LABELS (selectbox, number input, checkbox, radio)
+   ========================================================================== */
+
+.stApp [data-testid="stWidgetLabel"] p,
+.stApp [data-testid="stWidgetLabel"] label,
+.stApp .stSelectbox label,
+.stApp .stNumberInput label,
+.stApp .stCheckbox label,
+.stApp .stTextInput label {
+    color: var(--text-primary) !important;
+    font-weight: 600;
+}
+
+/* Sidebar widget labels (sidebar now has a light background) */
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] label {
+    color: var(--text-primary) !important;
+}
+
+/* ==========================================================================
+   MAP
+   ========================================================================== */
+
+iframe {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   SCROLLBAR
+   ========================================================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e5e7eb;
+}
+
+/* ==========================================================================
+   MOBILE
+   ========================================================================== */
+
+@media (max-width:768px) {
+
+    .page-title {
+        font-size: 1.8rem;
+    }
+
+    .kpi-value {
+        font-size: 26px;
+    }
+
+    .severity-label {
+        font-size: 30px;
+    }
+}
